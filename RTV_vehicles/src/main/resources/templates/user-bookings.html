@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Bookings of ' + ${user.name}">User Bookings</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+<div class="container mt-4">
+
+    <h2 class="mb-3" th:text="'Bookings of ' + ${user.name}"></h2>
+
+    <table class="table table-bordered table-striped align-middle text-center mt-3">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Vehicle</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Days</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="b : ${bookings}">
+            <td th:text="${b.id}"></td>
+            <td th:text="${b.vehicle.name}"></td>
+            <td th:text="${b.startDate}"></td>
+            <td th:text="${b.endDate}"></td>
+            <td th:text="${b.days}"></td>
+            <td th:text="${b.totalAmount}"></td>
+
+            <!-- Status Badge -->
+            <td>
+                <span class="badge rounded-pill px-3 py-2"
+                      th:text="${b.status}"
+                      th:classappend="${b.status == 'Confirmed'} ? 'bg-success' :
+                                      (${b.status == 'Cancelled'} ? 'bg-danger' : 'bg-warning text-dark')">
+                </span>
+            </td>
+
+            <!-- Action Buttons -->
+            <td>
+                <!-- Confirm -->
+                <a th:if="${b.status == 'Pending'}"
+                   th:href="@{'/admin/bookings/confirm/' + ${b.id}}"
+                   class="btn btn-success btn-sm me-1">
+                    Confirm
+                </a>
+
+                <!-- Cancel -->
+                <a th:if="${b.status != 'Cancelled' and b.status != 'Confirmed'}"
+                   th:href="@{'/admin/bookings/cancel/' + ${b.id}}"
+                   class="btn btn-warning btn-sm me-1"
+                   onclick="return confirm('Are you sure you want to cancel this booking?');">
+                    Cancel
+                </a>
+
+                <!-- Delete -->
+                <a th:href="@{'/admin/bookings/delete/' + ${b.id}}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure you want to delete this booking?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/admin/users" class="btn btn-secondary mt-3">
+        ← Back to Users
+    </a>
+
+</div>
+</body>
+</html>

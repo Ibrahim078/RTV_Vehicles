@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head xmlns:th="http://www.thymeleaf.org">
+<title>Carbook - Free Bootstrap 4 Template by Colorlib</title>
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<!-- ✅ Google Fonts -->
+<link
+	href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap"
+	rel="stylesheet">
+
+<!-- ✅ Local CSS files (served from src/main/resources/static/css) -->
+<link rel="stylesheet" th:href="@{/css/open-iconic-bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/css/animate.css}">
+<link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+<link rel="stylesheet" th:href="@{/css/owl.theme.default.min.css}">
+<link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+<link rel="stylesheet" th:href="@{/css/aos.css}">
+<link rel="stylesheet" th:href="@{/css/ionicons.min.css}">
+<link rel="stylesheet" th:href="@{/css/bootstrap-datepicker.css}">
+<link rel="stylesheet" th:href="@{/css/jquery.timepicker.css}">
+<link rel="stylesheet" th:href="@{/css/flaticon.css}">
+<link rel="stylesheet" th:href="@{/css/icomoon.css}">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<!-- ✅ Bootstrap CDN (add if not included locally) -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+</head>
+
+<body>
+
+	<nav
+		class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
+		id="ftco-navbar">
+		<div class="container">
+			<a class="navbar-brand" href="/">Car<span>Book</span></a>
+
+			<button class="navbar-toggler" type="button" data-toggle="collapse"
+				data-target="#ftco-nav" aria-controls="ftco-nav"
+				aria-expanded="false" aria-label="Toggle navigation">
+				<span class="oi oi-menu"></span> Menu
+			</button>
+
+			<div class="collapse navbar-collapse" id="ftco-nav">
+				<ul class="navbar-nav ml-auto">
+
+					<!-- Default Home (for normal users) -->
+					<li class="nav-item active" th:if="${session.admins == null}">
+						<a href="/" class="nav-link">Home</a>
+					</li>
+
+					<!-- Admin Home (redirect to dashboard) -->
+					<li class="nav-item active" th:if="${session.admins != null}">
+						<a href="/admin/dashboard" class="nav-link">Dashboard</a>
+					</li>
+
+					<!-- When admin is logged in -->
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						class="nav-link" href="#"
+						th:text="'Welcome, ' + ${session.admins.name}"> Welcome, Admin
+					</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/add-vehicle" class="nav-link">Add Vehicle</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/vehicles" class="nav-link">Manage Vehicles</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/users" class="nav-link">View Users</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/bookings" class="nav-link">View Bookings</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						class="nav-link" href="/admin/admin-logout">Logout</a></li>
+
+				</ul>
+
+			</div>
+		</div>
+	</nav>
+	<!-- END nav -->
+
+	<!-- ✅ Booking Table -->
+	<div class="container mt-5 mb-5">
+		<h2 class="text-center mb-4 fw-semibold">All Bookings</h2>
+
+		<table
+			class="table table-bordered table-striped align-middle text-center shadow-sm">
+			<thead class="table-dark">
+				<tr>
+					<th>ID</th>
+					<th>User</th>
+					<th>Vehicle</th>
+					<th>Start Date</th>
+					<th>End Date</th>
+					<th>Days</th>
+					<th>Payment</th>
+					<th>Total ($)</th>
+					<th>Fuel ($)</th>
+					<th>KM</th>
+					<th>Grand Total ($)</th>
+					<th>Status</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr th:each="b : ${bookings}">
+					<td th:text="${b.id}"></td>
+					<td th:text="${b.user.name}"></td>
+					<td th:text="${b.vehicle.name}"></td>
+					<td th:text="${b.startDate}"></td>
+					<td th:text="${b.endDate}"></td>
+					<td th:text="${b.days}"></td>
+					<td th:text="${b.paymentMode}"></td>
+					<td th:text="${b.totalAmount}"></td>
+					<td th:text="${b.fuelCharge}"></td>
+					<td th:text="${b.km}"></td>
+					<td th:text="${b.totalAmount + b.fuelCharge}"></td>
+
+					<!-- ✅ Status badge -->
+					<td><span class="badge rounded-pill px-3 py-2"
+						th:text="${b.status}"
+						th:classappend="${b.status == 'Confirmed'} ? 'bg-success' :
+                                          (${b.status == 'Cancelled'} ? 'bg-danger' : 'bg-warning text-dark')">
+					</span></td>
+
+					<!-- ✅ Action buttons -->
+					<td>
+						<!-- Confirm Button --> <a
+						th:href="@{'/admin/bookings/confirm/' + ${b.id}}"
+						class="btn btn-success btn-sm me-1"
+						th:if="${b.status == 'Pending'}"> Confirm </a> <!-- Cancel Button -->
+						<a th:href="@{'/admin/bookings/cancel/' + ${b.id}}"
+						class="btn btn-warning btn-sm me-1"
+						th:if="${b.status != 'Cancelled' and b.status != 'Confirmed'}">
+							Cancel </a> <!-- Delete Button --> <a
+						th:href="@{'/admin/bookings/delete/' + ${b.id}}"
+						class="btn btn-danger btn-sm"
+						onclick="return confirm('Are you sure you want to delete this booking?');">
+							Delete </a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div class="text-center mt-4">
+			<a href="/admin-dashboard" class="btn btn-secondary px-4">Back to
+				Dashboard</a>
+		</div>
+	</div>
+
+</body>
+</html>

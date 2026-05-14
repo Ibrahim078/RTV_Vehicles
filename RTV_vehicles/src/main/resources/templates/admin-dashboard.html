@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head xmlns:th="http://www.thymeleaf.org">
+<title>Carbook - Free Bootstrap 4 Template by Colorlib</title>
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<!-- ✅ Google Fonts -->
+<link
+	href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap"
+	rel="stylesheet">
+
+<!-- ✅ Local CSS files (served from src/main/resources/static/css) -->
+<link rel="stylesheet" th:href="@{/css/open-iconic-bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/css/animate.css}">
+<link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+<link rel="stylesheet" th:href="@{/css/owl.theme.default.min.css}">
+<link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+<link rel="stylesheet" th:href="@{/css/aos.css}">
+<link rel="stylesheet" th:href="@{/css/ionicons.min.css}">
+<link rel="stylesheet" th:href="@{/css/bootstrap-datepicker.css}">
+<link rel="stylesheet" th:href="@{/css/jquery.timepicker.css}">
+<link rel="stylesheet" th:href="@{/css/flaticon.css}">
+<link rel="stylesheet" th:href="@{/css/icomoon.css}">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<!-- ✅ Bootstrap CDN (add if not included locally) -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+</head>
+
+<body style="margin:0; font-family:'Poppins', Arial, sans-serif; background:#f4f6f9;">
+
+<!-- 🔹 TOP NAVBAR -->
+<!-- ✅ Navbar -->
+	<nav
+		class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
+		id="ftco-navbar">
+		<div class="container">
+			<a class="navbar-brand" href="/">Car<span>Book</span></a>
+			<button class="navbar-toggler" type="button" data-toggle="collapse"
+				data-target="#ftco-nav" aria-controls="ftco-nav"
+				aria-expanded="false" aria-label="Toggle navigation">
+				<span class="oi oi-menu"></span> Menu
+			</button>
+
+			<div class="collapse navbar-collapse" id="ftco-nav">
+				<ul class="navbar-nav ml-auto">
+
+					<!-- Default Home (for normal users) -->
+					<li class="nav-item active" th:if="${session.admins == null}">
+						<a href="/" class="nav-link">Home</a>
+					</li>
+
+					<!-- Admin Home (redirect to dashboard) -->
+					<li class="nav-item active" th:if="${session.admins != null}">
+						<a href="/admin/dashboard" class="nav-link">Dashboard</a>
+					</li>
+
+					<!-- When admin is logged in -->
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						class="nav-link" href="#"
+						th:text="'Welcome, ' + ${session.admins.name}"> Welcome, Admin
+					</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/add-vehicle" class="nav-link">Add Vehicle</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/vehicles" class="nav-link">Manage Vehicles</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/users" class="nav-link">View Users</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/bookings" class="nav-link">View Bookings</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						class="nav-link" href="/admin/admin-logout">Logout</a></li>
+
+				</ul>
+
+			</div>
+		</div>
+	</nav>
+
+<!-- 🔹 PAGE CONTAINER -->
+<div style="padding:30px;">
+
+    <h1 style="margin-bottom:25px; color:#111827;">Dashboard Overview</h1>
+
+    <!-- 🔹 STATS CARDS -->
+    <div style="
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+    ">
+
+        <!-- Vehicles -->
+        <div style="
+            background:white;
+            width:250px;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        ">
+            <p style="margin:0; color:#6b7280;">Total Vehicles</p>
+            <h2 style="margin-top:10px;" th:text="${totalVehicles}">0</h2>
+        </div>
+
+        <!-- Users -->
+        <div style="
+            background:white;
+            width:250px;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        ">
+            <p style="margin:0; color:#6b7280;">Total Users</p>
+            <h2 style="margin-top:10px;" th:text="${totalUsers}">0</h2>
+        </div>
+
+        <!-- Bookings -->
+        <div style="
+            background:white;
+            width:250px;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        ">
+            <p style="margin:0; color:#6b7280;">Total Bookings</p>
+            <h2 style="margin-top:10px;" th:text="${totalBookings}">0</h2>
+        </div>
+
+        <!-- Revenue -->
+        <div style="
+            background:white;
+            width:250px;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        ">
+            <p style="margin:0; color:#6b7280;">Total Revenue</p>
+            <h2 style="margin-top:10px; color:#16a34a;">
+                $ <span th:text="${#numbers.formatDecimal(totalRevenue,1,2)}">0.00</span>
+            </h2>
+        </div>
+
+    </div>
+
+    <!-- 🔹 QUICK ACTIONS -->
+    <h2 style="margin-top:40px; color:#111827;">Quick Actions</h2>
+
+    <div style="display:flex; gap:15px; flex-wrap:wrap;">
+
+        <a href="/admin/add-vehicle"
+           style="padding:12px 18px; background:#2563eb; color:white; text-decoration:none; border-radius:8px;">
+            ➕ Add Vehicle
+        </a>
+
+        <a href="/admin/vehicles"
+           style="padding:12px 18px; background:#4f46e5; color:white; text-decoration:none; border-radius:8px;">
+            🚗 Manage Vehicles
+        </a>
+
+        <a href="/admin/users"
+           style="padding:12px 18px; background:#0ea5e9; color:white; text-decoration:none; border-radius:8px;">
+            👥 View Users
+        </a>
+
+        <a href="/admin/bookings"
+           style="padding:12px 18px; background:#22c55e; color:white; text-decoration:none; border-radius:8px;">
+            📅 View Bookings
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

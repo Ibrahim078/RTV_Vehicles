@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Vehicle</title>
+
+<!-- ✅ Google Fonts -->
+<link
+	href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap"
+	rel="stylesheet">
+
+<!-- ✅ Local CSS files -->
+<link rel="stylesheet" th:href="@{/css/open-iconic-bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/css/animate.css}">
+<link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+<link rel="stylesheet" th:href="@{/css/owl.theme.default.min.css}">
+<link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+<link rel="stylesheet" th:href="@{/css/aos.css}">
+<link rel="stylesheet" th:href="@{/css/ionicons.min.css}">
+<link rel="stylesheet" th:href="@{/css/bootstrap-datepicker.css}">
+<link rel="stylesheet" th:href="@{/css/jquery.timepicker.css}">
+<link rel="stylesheet" th:href="@{/css/flaticon.css}">
+<link rel="stylesheet" th:href="@{/css/icomoon.css}">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<!-- ✅ Bootstrap -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<style>
+body {
+	background-color: #f8f9fa;
+	font-family: 'Poppins', sans-serif;
+}
+
+.form-wrapper {
+	max-width: 900px;
+	margin: 50px auto;
+	background-color: #fff;
+	border: 1px solid #dee2e6;
+	border-radius: 5px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-header {
+	background-color: #212529;
+	color: white;
+	padding: 15px 20px;
+	border-radius: 5px 5px 0 0;
+}
+
+.form-body {
+	padding: 30px;
+}
+
+label {
+	font-weight: 500;
+}
+
+.btn-dark {
+	background-color: #212529 !important;
+	border: none;
+	border-radius: 6px;
+	padding: 10px 22px;
+	font-weight: 500;
+	transition: 0.2s ease-in-out;
+}
+
+.btn-dark:hover {
+	background-color: #343a40 !important;
+	transform: translateY(-1px);
+}
+
+.btn-secondary {
+	background-color: #6c757d !important;
+	border: none;
+	border-radius: 6px;
+	padding: 10px 22px;
+	font-weight: 500;
+	transition: 0.2s ease-in-out;
+}
+
+.btn-secondary:hover {
+	background-color: #5a6268 !important;
+	transform: translateY(-1px);
+}
+
+.image-preview {
+	text-align: center;
+	margin-top: 15px;
+}
+
+.image-preview img {
+	width: 100%;
+	max-width: 300px;
+	border-radius: 8px;
+	border: 1px solid #dee2e6;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 30px;
+}
+
+.back-btn-wrapper {
+	text-align: end;
+	margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+	<!-- ✅ Navbar -->
+	<nav
+		class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
+		id="ftco-navbar">
+		<div class="container">
+			<a class="navbar-brand" href="/">Car<span>Book</span></a>
+			<button class="navbar-toggler" type="button" data-toggle="collapse"
+				data-target="#ftco-nav" aria-controls="ftco-nav"
+				aria-expanded="false" aria-label="Toggle navigation">
+				<span class="oi oi-menu"></span> Menu
+			</button>
+
+			<div class="collapse navbar-collapse" id="ftco-nav">
+				<ul class="navbar-nav ml-auto">
+
+					<!-- Default Home (for normal users) -->
+					<li class="nav-item active" th:if="${session.admins == null}">
+						<a href="/" class="nav-link">Home</a>
+					</li>
+
+					<!-- Admin Home (redirect to dashboard) -->
+					<li class="nav-item active" th:if="${session.admins != null}">
+						<a href="/admin/dashboard" class="nav-link">Dashboard</a>
+					</li>
+
+					<!-- When admin is logged in -->
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						class="nav-link" href="#"
+						th:text="'Welcome, ' + ${session.admins.name}"> Welcome, Admin
+					</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/add-vehicle" class="nav-link">Add Vehicle</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/vehicles" class="nav-link">Manage Vehicles</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/users" class="nav-link">View Users</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						href="/admin/bookings" class="nav-link">View Bookings</a></li>
+
+					<li class="nav-item" th:if="${session.admins != null}"><a
+						class="nav-link" href="/admin/admin-logout">Logout</a></li>
+
+				</ul>
+
+			</div>
+		</div>
+	</nav>
+
+	<!-- ✅ Form -->
+	<div class="form-wrapper">
+		<div class="form-header">
+			<h4 class="mb-0">Edit Vehicle</h4>
+		</div>
+
+		<div class="form-body">
+			<form th:action="@{/admin/vehicle/edit/{id}(id=${vehicle.id})}"
+				th:object="${vehicle}" method="post">
+				<div class="row g-4">
+					<!-- Left side -->
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label for="name" class="form-label">Vehicle Name</label> <input
+								type="text" id="name" class="form-control" th:field="*{name}"
+								required>
+						</div>
+
+						<div class="mb-3">
+							<label for="brand" class="form-label">Brand</label> <input
+								type="text" id="brand" class="form-control" th:field="*{brand}"
+								required>
+						</div>
+
+						<div class="mb-3">
+							<label for="pricePerDay" class="form-label">Price Per Day
+								(in $)</label> <input type="number" id="pricePerDay"
+								class="form-control" th:field="*{pricePerDay}" step="0.01"
+								required>
+						</div>
+
+						<div class="mb-3">
+							<label for="fuelType" class="form-label">Fuel Type</label> <select
+								id="fuelType" name="fuelType" class="form-select"
+								th:field="*{fuelType}" required>
+								<option value="Petrol"
+									th:selected="${vehicle.fuelType == 'Petrol'}">Petrol</option>
+								<option value="Diesel"
+									th:selected="${vehicle.fuelType == 'Diesel'}">Diesel</option>
+								<option value="Electric"
+									th:selected="${vehicle.fuelType == 'Electric'}">Electric</option>
+							</select>
+						</div>
+					</div>
+
+					<!-- Right side -->
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label for="fuelCharge" class="form-label">Fuel Charge
+								(per km in $)</label> <input type="number" id="fuelCharge"
+								class="form-control" th:field="*{fuelCharge}" step="0.01"
+								required>
+						</div>
+
+						<div class="mb-3">
+							<label for="imageUrl" class="form-label">Image URL</label> <input
+								type="text" id="imageUrl" class="form-control"
+								th:field="*{imageUrl}" placeholder="Paste image link">
+						</div>
+
+
+						<div class="mb-3 mt-3">
+							<label for="description" class="form-label">Description</label>
+							<textarea id="description" name="description"
+								class="form-control" th:field="*{description}" rows="4"
+								placeholder="Write a short description..."></textarea>
+						</div>
+					</div>
+				</div>
+
+				<!-- ✅ Buttons -->
+				<div class="form-actions">
+					<a href="/admin/vehicles" class="btn btn-secondary">Cancel</a>
+					<button type="submit" class="btn btn-dark">Update Vehicle</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
